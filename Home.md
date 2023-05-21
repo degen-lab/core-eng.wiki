@@ -5,11 +5,34 @@ Main flows, common grounds and differences between those
 
 #### table of content
 
+[dkg](#dkg)  
 [coordinator](#coordinator)  
 [signer](#signer)  
 [relay server](#relayserver)  
-[dkg](#dkg)  
 [miners flow](#minersflow)  
+
+<br />
+
+<a name="dkg"/>
+
+**dkg**
+
+
+They sign all network messages, so the recipients will know they are unaltered and came from the correct signers  
+The coordinator also signs its messages for the same reasons  
+This prevents spoofing and DOS attacks over the p2p network  
+The end goal is to sign the eventual BTC tx using an aggregate schnorr signature  
+
+
+- [current config](https://github.com/Trust-Machines/core-eng/blob/main/frost-signer/conf/signer.toml)
+  - "network_private_key" is the ECDSA signing key used to sign all outgoing messages
+  - each signer has a public_key
+  - coordinator has "coordinator_public_key", used to verify the signatures on the p2p messages
+
+- [where most messages are verified](https://github.com/Trust-Machines/core-eng/blob/main/frost-signer/src/signer.rs#L139)
+- [where the signers sign outgoing messages](https://github.com/Trust-Machines/core-eng/blob/main/frost-signer/src/signer.rs#L41)
+- coordinator signs messages in several places [e.g.](https://github.com/Trust-Machines/core-eng/blob/main/frost-coordinator/src/coordinator.rs#L141)
+
 
 <br />
 
@@ -76,28 +99,7 @@ Main flows, common grounds and differences between those
 
 <br />
 
-<a name="dkg"/>
 
-**dkg**
-
-
-They sign all network messages, so the recipients will know they are unaltered and came from the correct signers  
-The coordinator also signs its messages for the same reasons  
-This prevents spoofing and DOS attacks over the p2p network  
-The end goal is to sign the eventual BTC tx using an aggregate schnorr signature  
-
-
-- [current config](https://github.com/Trust-Machines/core-eng/blob/main/frost-signer/conf/signer.toml)
-  - "network_private_key" is the ECDSA signing key used to sign all outgoing messages
-  - each signer has a public_key
-  - coordinator has "coordinator_public_key", used to verify the signatures on the p2p messages
-
-- [where most messages are verified](https://github.com/Trust-Machines/core-eng/blob/main/frost-signer/src/signer.rs#L139)
-- [where the signers sign outgoing messages](https://github.com/Trust-Machines/core-eng/blob/main/frost-signer/src/signer.rs#L41)
-- coordinator signs messages in several places [e.g.](https://github.com/Trust-Machines/core-eng/blob/main/frost-coordinator/src/coordinator.rs#L141)
-
-
-<br />
 
 <a name="minersflow"/>
 
