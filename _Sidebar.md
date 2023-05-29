@@ -1,0 +1,1 @@
+[intern notion](https://www.notion.so/stacksdegens/Coordinator-notes-fd4e54b0cdc7457b83762f5c3f0b77a8?pvs=4)
